@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hook — Real People. Zero Noise. Made in India.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131720;
+      --surface-2: #1a202c;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f7fb;
+      --muted: #98a2b3;
+      --accent: #ff5a36;
+      --accent-2: #ff8a3d;
+      --success: #22c55e;
+      --max-w: 460px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #181e2d 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: var(--max-w);
+      min-height: 100vh;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 13, 18, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 16px;
+      box-shadow: 0 6px 18px rgba(255, 90, 54, 0.35);
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .india-pill {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255, 90, 54, 0.14);
+      color: #ff9478;
+      border: 1px solid rgba(255, 90, 54, 0.3);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding-bottom: 84px;
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    /* Feed Filter Bar */
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Flashes Row (24h Updates) */
+    .flashes-section {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flashes-row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .flashes-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .flash-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 68px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .flash-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, var(--accent), #facc15);
+      display: grid;
+      place-items: center;
+    }
+
+    .flash-ring.seen {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .flash-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--bg);
+    }
+
+    .flash-name {
+      font-size: 11px;
+      color: var(--text);
+      max-width: 68px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* Feed Cards */
+    .post-card {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .post-header {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .user-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .username-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ai-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.3);
+    }
+
+    .sub-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .post-media-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .post-media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .heart-burst {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 74px;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      transform: scale(0.7);
+    }
+
+    .heart-burst.show {
+      opacity: 0.95;
+      transform: scale(1);
+    }
+
+    .post-actions {
+      padding: 12px 16px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .left-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .action-btn.liked {
+      color: var(--accent);
+    }
+
+    .tip-pill {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .post-caption {
+      padding: 0 16px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #e4e7ec;
+    }
+
+    .post-caption strong {
+      color: var(--text);
+      margin-right: 5px;
+    }
+
+    .post-time {
+      padding: 6px 16px 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Explore Grid */
+    .explore-controls {
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      padding-top: 2px;
+    }
+
+    .explore-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .explore-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tile-badge {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(11, 13, 18, 0.78);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Create Form */
+    .composer-card {
+      margin: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .composer-card h2 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .composer-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Sparks (30s Vertical Clips) */
+    .sparks-list {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .spark-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(160deg, #1d2538 0%, #10141d 100%);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+      position: relative;
+    }
+
+    .spark-card img.bg-thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+
+    .spark-top,
+    .spark-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .spark-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 90, 54, 0.22);
+      color: #ffaa94;
+      margin-bottom: 10px;
+    }
+
+    .spark-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .spark-desc {
+      font-size: 13px;
+      color: #d0d5dd;
+      margin-bottom: 14px;
+    }
+
+    /* Shared Rolls & Profile */
+    .rolls-box {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .roll-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .roll-card h3 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .roll-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .roll-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .roll-thumbs img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--max-w);
+      background: rgba(11, 13, 18, 0.92);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 6px 10px;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+    }
+
+    .nav-plus {
+      width: 38px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <span class="brand-name">Hook</span>
+        <span class="india-pill">Made in India</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="openPingBtn" title="Pings (Disappearing Photos)">
+          <span class="badge-dot"></span>
+          Pings
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: HOME (Chronological Feed + Flashes) -->
+      <section id="tab-home" class="tab-view active">
+        <div class="filter-strip" id="feedFilterStrip">
+          <button class="chip active" data-circle="all">Chronological Feed</button>
+          <button class="chip" data-circle="inner">Inner Circle</button>
+          <button class="chip" data-circle="creators">Creators</button>
+        </div>
+
+        <div class="flashes-section">
+          <div class="section-label">
+            <span>Flashes · 24h Updates</span>
+            <span id="flashCountLabel">4 live</span>
+          </div>
+          <div class="flashes-row" id="flashesRow"></div>
+        </div>
+
+        <div id="feedContainer"></div>
+      </section>
+
+      <!-- TAB 2: EXPLORE (City + Language Discovery) -->
+      <section id="tab-explore" class="tab-view">
+        <div class="explore-controls">
+          <select id="cityFilter">
+            <option value="All">All Indian Cities</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Pune">Pune</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Jaipur">Jaipur</option>
+          </select>
+          <select id="langFilter">
+            <option value="All">All Languages</option>
+            <option value="English">English</option>
+            <option value="Marathi">Marathi</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Kannada">Kannada</option>
+          </select>
+        </div>
+        <div class="explore-grid" id="exploreGrid"></div>
+      </section>
+
+      <!-- TAB 3: CREATE (+) -->
+      <section id="tab-create" class="tab-view">
+        <div class="composer-card">
+          <h2>Create a New Post</h2>
+          <p>Posts appear chronologically at the top of your feed. Choose a photo from your device or paste an image URL.</p>
+
+          <input type="file" id="photoFileInput" accept="image/*" />
+          <input type="text" id="photoUrlInput" placeholder="Or paste image URL (optional)" />
+          <input type="text" id="postCityInput" placeholder="City (e.g., Mumbai, Pune, Delhi)" value="Mumbai" />
+          <input type="text" id="postLangInput" placeholder="Language (e.g., Marathi, Hindi, English)" value="Marathi" />
+          <textarea id="postCaptionInput" placeholder="Write a caption without algorithm bait..."></textarea>
+
+          <label class="toggle-row">
+            <span>Mark as AI-Generated (SGI Transparency)</span>
+            <input type="checkbox" id="aiToggle" />
+          </label>
+
+          <button class="primary-btn" id="publishPostBtn">Publish to Chronological Feed</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: SPARKS (Short Vertical Clips) -->
+      <section id="tab-sparks" class="tab-view">
+        <div class="filter-strip">
+          <button class="chip active">Sparks · Up to 30s</button>
+          <button class="chip">Following Only</button>
+          <button class="chip">Near You</button>
+        </div>
+        <div class="sparks-list" id="sparksList"></div>
+      </section>
+
+      <!-- TAB 5: ROLLS (Shared 24h Event Galleries + Profile) -->
+      <section id="tab-rolls" class="tab-view">
+        <div class="rolls-box">
+          <div class="roll-card">
+            <h3>Your Hook Profile · @aarav.ind</h3>
+            <p>Mumbai · Chronological & Ad-Free · UPI Tip Ready: <code>aarav@okicici</code></p>
+            <button class="icon-btn" id="copyInviteBtn">Copy Invite Link</button>
+          </div>
+
+          <div class="section-label">
+            <span>Shared Rolls · Collaborative Event Albums</span>
+          </div>
+
+          <div class="roll-card">
+            <h3>Konkan Monsoon Drive Roll</h3>
+            <p>18 photos added by 6 friends · Auto-saves in 9h 20m</p>
+            <div class="roll-thumbs">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=75" alt="Coast" />
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=500&q=75" alt="Hills" />
+              <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=75" alt="Road" />
+            </div>
+          </div>
+
+          <div class="roll-card">
+            <h3>Evening Mehfil & Chai Roll</h3>
+            <p>11 photos added by 4 friends · Open QR Invite</p>
+            <div class="roll-thumbs">
+              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=500&q=75" alt="Chai" />
+              <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=75" alt="Music" />
+              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=500&q=75" alt="Lights" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom 5-Tab Bar -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button class="nav-btn active" data-tab="tab-home">
+        <span>🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-explore">
+        <span>🧭</span>
+        <span>Explore</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-create">
+        <span class="nav-plus">+</span>
+        <span>Create</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-sparks">
+        <span>⚡</span>
+        <span>Sparks</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-rolls">
+        <span>🎞️</span>
+        <span>Rolls</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal for Flashes & Pings -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const flashesData = [
+      { id: 1, name: "Rohan", city: "Mumbai", text: "Marine Drive evening breeze before rain.", img: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=700&q=80", seen: false },
+      { id: 2, name: "Meera", city: "Pune", text: "Freshly brewed filter coffee and morning notes.", img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80", seen: false },
+      { id: 3, name: "Kabir", city: "Jaipur", text: "Golden hour light hitting the old stone walls.", img: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=700&q=80", seen: false },
+      { id: 4, name: "Ananya", city: "Bengaluru", text: "Sunday bookshop haul and quiet afternoon.", img: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80", seen: true }
+    ];
+
+    let postsData = [
+      {
+        id: 101,
+        user: "rohan.frames",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=75",
+        city: "Mumbai",
+        language: "Marathi",
+        circle: "creators",
+        ai: false,
+        upi: "rohan.frames@okaxis",
+        image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=80",
+        caption: "पावसाळ्यापूर्वीची संध्याकाळ — zero filters, just real coastal light.",
+        likes: 148,
+        liked: false,
+        time: "18 mins ago"
+      },
+      {
+        id: 102,
+        user: "meera.bakes",
+        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=75",
+        city: "Pune",
+        language: "English",
+        circle: "inner",
+        ai: false,
+        upi: "meerabakes@oksbi",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+        caption: "Small-batch sourdough out of the oven. Order slots open for Friday.",
+        likes: 92,
+        liked: false,
+        time: "1 hour ago"
+      },
+      {
+        id: 103,
+        user: "kabir.visuals",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=75",
+        city: "Jaipur",
+        language: "Hindi",
+        circle: "creators",
+        ai: true,
+        upi: "",
+        image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80",
+        caption: "Concept study blending desert architecture with twilight tones.",
+        likes: 214,
+        liked: false,
+        time: "3 hours ago"
+      }
+    ];
+
+    const sparksData = [
+      {
+        title: "24s · Western Ghats Fog Roll",
+        tag: "Mumbai → Pune · Marathi",
+        desc: "Early morning mist crossing the ghat road before traffic picks up.",
+        img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "19s · Cutting Chai & Rain on Glass",
+        tag: "Mumbai · Hindi",
+        desc: "Simple monsoon afternoon pause with zero background noise.",
+        img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    let activeCircle = "all";
+    let uploadedDataUrl = "";
+
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    // Tab Navigation
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const tabViews = document.querySelectorAll(".tab-view");
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.tab;
+        navButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        tabViews.forEach((v) => v.classList.toggle("active", v.id === targetId));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Render Flashes
+    function renderFlashes() {
+      const row = document.getElementById("flashesRow");
+      row.innerHTML = flashesData
+        .map(
+          (f) => `
+          <div class="flash-item" onclick="openFlash(${f.id})">
+            <div class="flash-ring ${f.seen ? "seen" : ""}">
+              <img src="${f.img}" alt="${f.name}" />
+            </div>
+            <span class="flash-name">${f.name}</span>
+          </div>
+        `
+        )
+        .join("");
+      const unread = flashesData.filter((f) => !f.seen).length;
+      document.getElementById("flashCountLabel").textContent = `${unread} new`;
+    }
+
+    // Modal Controls
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalCard = document.getElementById("modalCard");
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    function openFlash(id) {
+      const flash = flashesData.find((f) => f.id === id);
+      if (!flash) return;
+      flash.seen = true;
+      renderFlashes();
+      modalCard.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${flash.name} · ${flash.city}</strong>
+          <button class="icon-btn" onclick="closeModal()">Close</button>
+        </div>
+        <img src="${flash.img}" alt="${flash.name}" style="width:100%;height:260px;object-fit:cover;border-radius:12px;" />
+        <p style="font-size:13px;color:#e4e7ec;">${flash.text}</p>
+      `;
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    // Pings Inbox (Disappearing View-Once Photos)
+    document.getElementById("openPingBtn").addEventListener("click", () => {
+      modalCard.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>Pings (View-Once Photos)</strong>
+          <button class="icon-btn" onclick="closeModal()">Close</button>
+        </div>
+        <p style="font-size:12px;color:#98a2b3;">Pings vanish after viewing to keep quick friend check-ins private.</p>
+        <div style="background:#1a202c;padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:13px;font-weight:700;">@meera.bakes</div>
+            <div style="font-size:11px;color:#98a2b3;">Sent a quick Ping · 4m ago</div>
+          </div>
+          <button class="primary-btn" style="padding:8px 12px;font-size:12px;" onclick="viewPing()">Open Once</button>
+        </div>
+      `;
+      modalBackdrop.classList.add("open");
+    });
+
+    function viewPing() {
+      modalCard.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>@meera.bakes · Ping</strong>
+          <button class="icon-btn" onclick="closeModal()">Done</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" alt="Ping" style="width:100%;height:250px;object-fit:cover;border-radius:12px;" />
+        <p style="font-size:12px;color:#98a2b3;">This Ping will disappear as soon as you close it.</p>
+      `;
+    }
+
+    // Render Chronological Feed
+    function renderFeed() {
+      const container = document.getElementById("feedContainer");
+      const filtered =
+        activeCircle === "all"
+          ? postsData
+          : postsData.filter((p) => p.circle === activeCircle);
+
+      container.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="post-card">
+            <div class="post-header">
+              <div class="post-user">
+                <img class="avatar" src="${p.avatar}" alt="${p.user}" />
+                <div class="user-meta">
+                  <div class="username-row">
+                    <span>@${p.user}</span>
+                    ${p.ai ? `<span class="ai-tag">AI-Generated</span>` : ""}
+                  </div>
+                  <span class="sub-meta">${p.city} · ${p.language}</span>
+                </div>
+              </div>
+              <span class="sub-meta">${p.time}</span>
+            </div>
+
+            <div class="post-media-wrap" ondblclick="toggleLike(${p.id}, true)">
+              <img src="${p.image}" alt="Post by ${p.user}" loading="lazy" />
+              <div class="heart-burst" id="burst-${p.id}">♥</div>
+            </div>
+
+            <div class="post-actions">
+              <div class="left-actions">
+                <button class="action-btn ${p.liked ? "liked" : ""}" onclick="toggleLike(${p.id})">
+                  <span>${p.liked ? "♥" : "♡"}</span>
+                  <span>${p.likes}</span>
+                </button>
+                <button class="action-btn" onclick="showToast('Comments are open to real followers only')">
+                  <span>💬</span>
+                  <span>Reply</span>
+                </button>
+                <button class="action-btn" onclick="showToast('Sent as a Ping')">
+                  <span>⚡</span>
+                  <span>Ping</span>
+                </button>
+              </div>
+              ${
+                p.upi
+                  ? `<button class="tip-pill" onclick="showToast('Direct UPI ID: ${p.upi}')">UPI Tip</button>`
+                  : ""
+              }
+            </div>
+
+            <div class="post-caption">
+              <strong>@${p.user}</strong>${p.caption}
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function toggleLike(id, showBurst = false) {
+      const post = postsData.find((p) => p.id === id);
+      if (!post) return;
+      if (showBurst) {
+        if (!post.liked) {
+          post.liked = true;
+          post.likes += 1;
+        }
+        renderFeed();
+        const burst = document.getElementById(`burst-${id}`);
+        if (burst) {
+          burst.classList.add("show");
+          setTimeout(() => burst.classList.remove("show"), 550);
+        }
+        return;
+      }
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      renderFeed();
+    }
+
+    // Feed Filter Chips
+    document.querySelectorAll("#feedFilterStrip .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#feedFilterStrip .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeCircle = chip.dataset.circle;
+        renderFeed();
+      });
+    });
+
+    // Explore City + Language Filter
+    const cityFilter = document.getElementById("cityFilter");
+    const langFilter = document.getElementById("langFilter");
+    function renderExplore() {
+      const city = cityFilter.value;
+      const lang = langFilter.value;
+      const matches = postsData.filter(
+        (p) => (city === "All" || p.city === city) && (lang === "All" || p.language === lang)
+      );
+      const list = matches.length ? matches : postsData;
+      document.getElementById("exploreGrid").innerHTML = list
+        .map(
+          (p) => `
+          <div class="explore-tile" onclick="showToast('@${p.user} · ${p.city} (${p.language})')">
+            <img src="${p.image}" alt="${p.city}" loading="lazy" />
+            <span class="tile-badge">${p.city}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+    cityFilter.addEventListener("change", renderExplore);
+    langFilter.addEventListener("change", renderExplore);
+
+    // Create Post
+    document.getElementById("photoFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedDataUrl = reader.result;
+        showToast("Photo ready to post");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("publishPostBtn").addEventListener("click", () => {
+      const urlInput = document.getElementById("photoUrlInput").value.trim();
+      const image =
+        uploadedDataUrl ||
+        urlInput ||
+        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80";
+      const city = document.getElementById("postCityInput").value.trim() || "Mumbai";
+      const language = document.getElementById("postLangInput").value.trim() || "English";
+      const caption =
+        document.getElementById("postCaptionInput").value.trim() ||
+        "Shared straight to the chronological feed.";
+      const ai = document.getElementById("aiToggle").checked;
+
+      postsData.unshift({
+        id: Date.now(),
+        user: "aarav.ind",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=75",
+        city,
+        language,
+        circle: "inner",
+        ai,
+        upi: "aarav@okicici",
+        image,
+        caption,
+        likes: 1,
+        liked: true,
+        time: "Just now"
+      });
+
+      uploadedDataUrl = "";
+      document.getElementById("photoFileInput").value = "";
+      document.getElementById("photoUrlInput").value = "";
+      document.getElementById("postCaptionInput").value = "";
+      document.getElementById("aiToggle").checked = false;
+
+      renderFeed();
+      renderExplore();
+      showToast("Posted at the top of your chronological feed");
+
+      document.querySelector('[data-tab="tab-home"]').click();
+    });
+
+    // Render Sparks
+    document.getElementById("sparksList").innerHTML = sparksData
+      .map(
+        (s) => `
+        <div class="spark-card">
+          <img class="bg-thumb" src="${s.img}" alt="${s.title}" />
+          <div class="spark-top">
+            <span class="spark-pill">${s.tag}</span>
+            <div class="spark-title">${s.title}</div>
+            <p class="spark-desc">${s.desc}</p>
+          </div>
+          <div class="spark-bottom">
+            <button class="primary-btn" onclick="showToast('Previewing Spark clip')">Play Spark Preview</button>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    // Copy Invite Link
+    document.getElementById("copyInviteBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(window.location.href);
+      showToast("Invite link copied");
+    });
+
+    // Initial Render
+    renderFlashes();
+    renderFeed();
+    renderExplore();
+  </script>
+</body>
+</html>
